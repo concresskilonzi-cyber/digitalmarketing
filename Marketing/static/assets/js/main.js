@@ -37,15 +37,39 @@
   }
 
   /**
-   * Hide mobile nav on same-page/hash links
+   * Hide mobile nav on same-page/hash links & smooth scroll
    */
   document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
+    navmenu.addEventListener('click', function(e) {
+      if (this.hash) {
+        const section = document.querySelector(this.hash);
+        if (section) {
+          e.preventDefault();
+          const header = document.querySelector('#header');
+          const offset = header.offsetHeight;
+
+          // Remove active class from all links
+          document.querySelectorAll('#navmenu a').forEach(link => {
+            link.classList.remove('active');
+          });
+
+          // Add active class to the clicked link
+          this.classList.add('active');
+
+          window.scrollTo({
+            top: section.offsetTop - offset,
+            behavior: 'smooth'
+          });
+
+          // Update URL hash
+          history.pushState(null, null, this.hash);
+        }
+      }
+
       if (document.querySelector('.mobile-nav-active')) {
         mobileNavToogle();
       }
     });
-
   });
 
   /**
@@ -138,7 +162,7 @@
   /**
    * Init isotope layout and filters
    */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
+  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {.
     let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
     let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
     let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
@@ -198,6 +222,7 @@
   /**
    * Navmenu Scrollspy
    */
+  /*
   let navmenulinks = document.querySelectorAll('.navmenu a');
 
   function navmenuScrollspy() {
@@ -216,5 +241,6 @@
   }
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
+  */
 
 })();
